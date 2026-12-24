@@ -326,6 +326,13 @@
     announceRejections: function (expectedCount) {
       return request('/editor/rejections/announce', { method: 'POST', body: { expectedCount: expectedCount } });
     },
+    // Ret e-postası testi: gerçek konu + temalı gövde önizlemesi; tek adrese "[TEST]" konulu gönderim.
+    getRejectionTestMail: function () {
+      return request('/editor/rejections/test-mail', { method: 'GET' });
+    },
+    sendRejectionTestMail: function (email) {
+      return request('/editor/rejections/test-mail', { method: 'POST', body: { email: email } });
+    },
     submitEvaluation: function (payload) {
       return request('/editor/applications/evaluation', { method: 'POST', body: payload });
     },

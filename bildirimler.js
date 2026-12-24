@@ -53,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (btnAnnounce) {
     btnAnnounce.addEventListener("click", () => {
-      rejConfirm.querySelector("span").textContent = `${mailCount} kişiye “başvurunuz bir sonraki aşamaya geçmeye hak kazanamamıştır” e-postası gönderilecek. Onaylıyor musunuz?`;
+      rejConfirm.querySelector("span").textContent = `${mailCount} kişiye “bu dönem hibe desteği almaya hak kazanan girişimler arasında yer alamadınız” e-postası gönderilecek. Onaylıyor musunuz?`;
       rejConfirm.hidden = false;
       btnAnnounce.disabled = true;
       document.getElementById("btnAnnounceYes").focus();
@@ -75,6 +75,53 @@ document.addEventListener("DOMContentLoaded", () => {
       await loadPendingRejections();
     });
     loadPendingRejections();
+  }
+
+  // ---- Ret e-postası testi: önizleme + tek adrese gönderim (adayların ret kayıtları değişmez) ----
+  const btnRejTest = document.getElementById("btnRejTest");
+  const rejTestModal = document.getElementById("rejTestModal");
+  if (btnRejTest && rejTestModal && window.MYAPI && MYAPI.getRejectionTestMail) {
+    const subjectEl = document.getElementById("rejTestSubject");
+    const frame = document.getElementById("rejTestFrame");
+    const emailEl = document.getElementById("rejTestEmail");
+    const sendBtn = document.getElementById("btnRejTestSend");
+    const fb = document.getElementById("rejTestFeedback");
+    const close = () => MYUI.closeModal(rejTestModal);
+    document.getElementById("btnRejTestClose").addEventListener("click", close);
+    document.getElementById("rejTestX").addEventListener("click", close);
+
+    btnRejTest.addEventListener("click", async () => {
+      note(fb, "", true);
+      subjectEl.textContent = "";
+      frame.srcdoc = "";
+      btnRejTest.focus();   // Safari tıklanan düğmeye odak vermez: kapanınca odak buraya dönsün
+      MYUI.openModal(rejTestModal);
+      try {
+        const res = await MYAPI.getRejectionTestMail();   // her açılışta: metin sunucuda değişirse güncel olan görünür
+        subjectEl.textContent = res.subject || "";
+        frame.srcdoc = res.html || "";
+      } catch (e) {
+        note(fb, (e && e.message) || "Önizleme okunamadı.", false);
+      }
+    });
+
+    sendBtn.addEventListener("click", async () => {
+      const email = emailEl.value.trim();
+      if (!email || !emailEl.checkValidity()) {
+        note(fb, "Geçerli bir e-posta adresi giriniz.", false);
+        emailEl.focus();
+        return;
+      }
+      sendBtn.disabled = true;
+      try {
+        const res = await MYAPI.sendRejectionTestMail(email);
+        note(fb, `Test e-postası ${res.to || email} adresine gönderildi.`, true);
+      } catch (e) {
+        note(fb, (e && e.message) || "Test e-postası gönderilemedi.", false);
+      } finally {
+        sendBtn.disabled = false;
+      }
+    });
   }
 
   // ---- Ön değerlendirme hatırlatma / süre uzatma ----

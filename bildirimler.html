@@ -32,14 +32,14 @@
   <link rel="preload" href="fonts/TCCC-UnityHeadline-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="forms.css?v=326c50f5">
   <link rel="stylesheet" href="base.css?v=082b96bf">
-  <link rel="stylesheet" href="editor.css?v=b0e80f05">
+  <link rel="stylesheet" href="editor.css?v=1f0e32c2">
   <link rel="stylesheet" href="print.css" media="print">
   <link rel="stylesheet" href="cerez.css?v=b4b4df94">
   <script src="cerez.js?v=a2a44814" defer></script>
   <script src="ui.js?v=53ab6809" defer></script>
   <script src="config.js?v=58273c24" defer></script>
-  <script src="api.js?v=a5ec3878" defer></script>
-  <script src="bildirimler.js?v=9f8a3e68" defer></script>
+  <script src="api.js?v=e845afb7" defer></script>
+  <script src="bildirimler.js?v=a29ef188" defer></script>
   <!-- @end head -->
 </head>
 <body>
@@ -125,6 +125,7 @@
       </div>
       <div id="rejActions">
         <button type="button" id="btnAnnounce" disabled>Bildirimleri Gönder</button>
+        <button type="button" id="btnRejTest">Test gönder</button>
         <p id="rejConfirm" hidden><span></span> <button type="button" id="btnAnnounceYes">Evet, Gönder</button> <button type="button" id="btnAnnounceNo">Vazgeç</button></p>
       </div>
       <p id="rejFeedback" role="status" hidden></p>
@@ -174,5 +175,24 @@
     </section>
 
   </main>
+
+  <div class="modal-backdrop" id="rejTestModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="rejTestTitle">
+      <div class="modal-head">
+        <h3 id="rejTestTitle">Ret e-postası testi</h3>
+        <button type="button" class="modal-close-btn" id="rejTestX" aria-label="Kapat">&times;</button>
+      </div>
+      <p><strong>Konu:</strong> <span id="rejTestSubject"></span></p>
+      <iframe id="rejTestFrame" sandbox="" tabindex="-1" title="Ret e-postası içeriği"></iframe>
+      <p>Test e-postası konunun başında “[TEST]” ile yalnız yazdığınız adrese gönderilir; adayların ret kayıtları değişmez.</p>
+      <label for="rejTestEmail">Alıcı e-posta</label>
+      <input type="email" id="rejTestEmail" autocomplete="email" maxlength="254">
+      <p id="rejTestFeedback" role="status" hidden></p>
+      <div>
+        <button type="button" class="btn" id="btnRejTestSend">Gönder</button>
+        <button type="button" class="btn btn-outline" id="btnRejTestClose">Kapat</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
