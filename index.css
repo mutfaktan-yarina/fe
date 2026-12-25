@@ -29,151 +29,178 @@ a {
 /* 2. ANA MENÜ / ÜST BİLGİ (Main Header): site-chrome.css'e taşındı */
 
 /*------------------------------------------------------------------
-  3. HERO BÖLÜMÜ
+  3. HİBE KAZANANLARI (açılış bloğu)
 ------------------------------------------------------------------*/
-.hero-section {
-  position: relative;
-  background: var(--dark);
+.winners {
+  background: var(--primary);
   color: var(--white);
-  padding-block: var(--section-gap);
-  overflow: hidden;
+  padding: 3.5rem max(var(--gutter), (100% - var(--container)) / 2 + var(--gutter));
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  align-items: center;
+  gap: 3rem;
 }
 
-.hero-bg-layer {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-}
-
-.hero-bg-layer img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: saturate(1.05);
-}
-
-.hero-bg-layer > div {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.58) 55%, rgba(0, 0, 0, 0.78) 100%);
-}
-
-.hero-content-wrapper {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-}
-
-/* Hero iç ritmi: bölümlerle aynı token'lar (kapsayıcı: site-chrome.css) */
-.hero-content-wrapper > * + * {
-  margin-top: var(--block-gap);
-}
-
-.hero-content-wrapper > h1 {
+/* Rozet ("HİBE") + "Kazananları Belli Oldu", görseldeki gibi eğik */
+.winners > h1 {
   font-family: var(--font-headline);
-  font-size: 1.85rem;
-  font-weight: 800;
-  line-height: 1.5;
-  color: var(--white);
-  letter-spacing: -0.015em;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
-}
-
-.hero-content-wrapper > p {
-  max-width: 760px;
-  margin-inline: auto;
-  font-size: 1.11rem;
-  line-height: 1.6;
-  color: var(--gray-300);
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
-}
-
-.hero-buttons {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.25rem;
-  flex-wrap: wrap;
-}
-
-.hero-buttons > a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  color: var(--white);
-  font-family: var(--font-body);
-  font-size: 1rem;
-  border-radius: var(--radius-sm);
-  transition: all 0.25s ease;
-}
-
-.btn-hero-secondary {
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  font-weight: 600;
-  padding: 0.85rem 2rem;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-}
-
-.btn-hero-secondary:hover {
-  background: rgba(255, 255, 255, 0.2);
-  color: var(--white);
-  transform: translateY(-2px);
-}
-
-/* Hero İstatistik Barı */
-.hero-stats-bar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-radius: var(--radius-md);
-  padding: 1.15rem 1.75rem;
-  max-width: 920px;
-  margin-inline: auto;
-}
-
-.hero-stats-bar > div {
-  flex: 1;
-  padding: 0.4rem 1rem;
+  font-size: 2.4rem;
+  line-height: 1.05;
   text-align: center;
-}
-
-.hero-stats-bar > div > div {
-  font-size: 0.99rem;
-  color: var(--gray-300);
-  font-weight: 500;
-}
-
-.hero-stats-bar .stat-number {
-  font-family: var(--font-headline);
-  font-size: 1.55rem;
-  font-weight: 800;
   color: var(--white);
-  line-height: 1.15;
-  margin-bottom: 0.25rem;
+  transform: rotate(-9deg);
+  margin: 0;
 }
 
-.hero-stats-bar > :first-child .stat-number {
-  color: var(--primary-80);
+.winners > h1 > span {
+  position: relative;
+  display: block;
+  width: fit-content;
+  margin: 0 auto 1.6rem;
+  padding: 0.35rem 1.4rem;
+  background: var(--white);
+  color: var(--primary);
+  border: 4px solid #c8000a;
+  border-radius: 14px;
+  font-size: 3rem;
+  text-transform: uppercase;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
 }
 
-.hero-stats-bar > .stat-divider {
-  flex: initial;
+.winners > h1 > span::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -18px;
+  transform: translateX(-50%);
+  border: 14px solid transparent;
+  border-top-color: var(--white);
+  border-bottom: 0;
+}
+
+/* Sağ sütun: ilk üç kartı ve liste aynı genişlikte */
+.winners > div {
+  display: grid;
+  gap: 1.75rem;
+}
+
+/* İlk üç */
+.winners ol {
+  list-style: none;
+  counter-reset: rank;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  padding: 1.1rem 0;
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 14px;
+  color: #c8000a;
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.winners ol > li {
+  counter-increment: rank;
+  padding: 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;   /* 1-2-3 içerikleri dikeyde ortalı; ayırıcı çizgi tam yükseklikte kalır */
+}
+
+.winners ol > li + li {
+  border-left: 1px solid rgba(200, 0, 10, 0.25);
+}
+
+.winners ol > li::before {
+  content: counter(rank) ".";
+  display: block;
+  font-family: var(--font-headline);
+  font-size: 2.6rem;
+  line-height: 1.1;
+  margin-bottom: 0.3rem;
+}
+
+.winners ol b {
+  display: block;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  margin-bottom: 0.15rem;
+}
+
+.winners small {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.78em;
+  opacity: 0.8;
+  letter-spacing: 0.03em;
+}
+
+.winners ol small {
+  font-size: 0.9em;
+  text-transform: uppercase;
+}
+
+/* Diğer kazananlar: 4 eşit sütun, sütunlar kendi içinde akar; aralarında ince çizgi */
+.winners ul {
+  list-style: none;
+  margin: 0;
   padding: 0;
-  width: 1px;
-  height: 36px;
-  background: rgba(255, 255, 255, 0.16);
+  columns: 4;
+  column-gap: 2.25rem;
+  column-rule: 1px solid rgba(255, 255, 255, 0.4);
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.winners ul > li {
+  break-inside: avoid;
+  padding-bottom: 0.85rem;
+}
+
+.winners ul b {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 0.1rem;
+}
+
+@media (max-width: 1100px) {
+  .winners {
+    grid-template-columns: 1fr;
+  }
+
+  .winners ul {
+    columns: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .winners > h1 {
+    font-size: 1.9rem;
+  }
+
+  .winners > h1 > span {
+    font-size: 2.3rem;
+  }
+
+  .winners ol {
+    grid-template-columns: 1fr;
+    padding: 0.5rem 0;
+  }
+
+  .winners ol > li {
+    padding: 0.75rem 1.25rem;
+  }
+
+  .winners ol > li + li {
+    border-left: 0;
+    border-top: 1px solid rgba(200, 0, 10, 0.25);
+  }
+
+  .winners ul {
+    columns: 1;
+  }
 }
 
 /*------------------------------------------------------------------
@@ -1111,35 +1138,6 @@ a {
     overflow-x: hidden;
   }
 
-  .hero-content-wrapper > h1 {
-    font-size: 1.35rem;
-  }
-
-  .hero-content-wrapper > p {
-    font-size: 0.95rem;
-  }
-
-  .hero-buttons {
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .hero-buttons > a {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .hero-stats-bar {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.85rem;
-    padding: 1rem;
-  }
-
-  .stat-divider {
-    display: none;
-  }
-
   .award-cards-grid {
     grid-template-columns: 1fr;
   }
@@ -1161,19 +1159,6 @@ a {
   .showcase-total-badge {
     display: block;
   }
-}
-
-/* Üst duyuru bandı */
-.promo-banner {
-  background: var(--primary);
-  color: var(--white);
-  text-align: center;
-  padding: 0.7rem 1rem;
-}
-
-.promo-banner > p {
-  margin: 0;
-  font-size: 0.95rem;
 }
 
 /* Paydaşlar şeridi */
@@ -1200,13 +1185,6 @@ a {
   max-width: 1000px;
   height: auto;
   margin-inline: auto;
-}
-
-/* Hero başlığındaki zorunlu satır sonları yalnızca geniş ekranda */
-@media (max-width: 900px) {
-  .hero-content-wrapper > h1 br {
-    display: none;
-  }
 }
 
 /* Mobilde sekmeler yatay kaydırma yerine alt alta ve ortalı; --subnav-h yığılmış yüksekliğe göre ayarlanır */

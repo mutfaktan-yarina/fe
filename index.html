@@ -30,18 +30,14 @@
   <link rel="preload" href="fonts/TCCC-UnityHeadline-Black.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="forms.css?v=326c50f5">
   <link rel="stylesheet" href="base.css?v=082b96bf">
-  <link rel="stylesheet" href="site-chrome.css?v=c577d091">
-  <link rel="stylesheet" href="index.css?v=ab6d496b">
+  <link rel="stylesheet" href="site-chrome.css?v=a61ee9c8">
+  <link rel="stylesheet" href="index.css?v=bebb2927">
   <link rel="stylesheet" href="print.css" media="print">
   <link rel="stylesheet" href="cerez.css?v=b4b4df94">
   <script src="cerez.js?v=a2a44814" defer></script>
   <script src="site-chrome.js?v=a83fb994" defer></script>
   <script src="index.js?v=46ca50bb" defer></script>
   <!-- @end head -->
-  <!-- LCP: hero görseli. <picture> kaynaklarıyla aynı ölçüt sırası; yalnızca eşleşen önyüklenir, yüksek öncelikle -->
-  <link rel="preload" as="image" type="image/webp" href="assets/brand-collage-lg.webp" media="(min-width: 1024px)" fetchpriority="high">
-  <link rel="preload" as="image" type="image/webp" href="assets/brand-collage-md.webp" media="(min-width: 600px) and (max-width: 1023px)" fetchpriority="high">
-  <link rel="preload" as="image" type="image/webp" href="assets/brand-collage-portrait.webp" media="(max-width: 599px)" fetchpriority="high">
 </head>
 <body>
   <!-- @include skip-link -->
@@ -85,61 +81,41 @@
   </header>
   <!-- @end header-public -->
 
-  <aside class="promo-banner" aria-label="Duyuru">
-    <p><strong>Başvurularımız tamamlanmıştır.</strong> İlginiz için teşekkür ederiz. Sonuçlar için bizi takip edin.</p>
-  </aside>
-
   <!-- =====================================================================
        2. HERO BÖLÜMÜ
        ===================================================================== -->
-  <section class="hero-section" id="hero">
-    <div class="hero-bg-layer">
-      <picture>
-        <source srcset="assets/brand-collage-lg.webp" media="(min-width: 1024px)" type="image/webp">
-        <source srcset="assets/brand-collage-md.webp" media="(min-width: 600px)" type="image/webp">
-        <source srcset="assets/brand-collage-portrait.webp" type="image/webp">
-        <img src="assets/brand-collage.jpg" alt="Mutfaktan Yarına Eğitim ve Destek Programı" width="1600" height="898" decoding="async" fetchpriority="high">
-      </picture>
-      <div></div>
-    </div>
-
-    <div class="hero-content-wrapper">
-      <h1 class="visually-hidden">Mutfaktan Yarına Eğitim ve Destek Programı</h1>
-
-      <p>
-        Mutfaktan Yarına Eğitim ve Destek Programına göstermiş olduğunuz ilgi ve katılım için teşekkür ederiz.
-        Hibe başvuruları tamamlandı ancak MSA eğitimlerimiz tüm kullanıcılara açıktır.
-        Eğitimlere MSA uygulaması üzerinden devam edilebilir.
-      </p>
-
-      <div class="hero-buttons">
-        <a href="https://msa.com.tr/mutfaktan-yarina" target="_blank" rel="noopener" class="btn btn-lg">
-          <span>Ücretsiz Eğitime Başvur</span>
-        </a>
-      </div>
-
-      <!-- Hero Hızlı Özet Rakamları -->
-      <div class="hero-stats-bar">
-        <div>
-          <div class="stat-number">Ücretsiz</div>
-          <div>MSA Eğitimi</div>
-        </div>
-        <div class="stat-divider"></div>
-        <div>
-          <div class="stat-number">4 Milyon TL</div>
-          <div>Toplam Hibe</div>
-        </div>
-        <div class="stat-divider"></div>
-        <div>
-          <div class="stat-number">25</div>
-          <div>Hibe Alacak İşletme</div>
-        </div>
-        <div class="stat-divider"></div>
-        <div>
-          <div class="stat-number">1 Milyon TL’ye Varan</div>
-          <div>Destek</div>
-        </div>
-      </div>
+  <section class="winners" id="hero" aria-labelledby="winnersTitle">
+    <h1 id="winnersTitle"><span>Hibe</span> Kazananları<br> Belli Oldu</h1>
+    <div>
+      <ol>
+        <li><b>Hatice Gümüşel</b> Yağmur Restoran <small>Hatay</small></li>
+        <li><b>Neslihan Altunışık</b> Lokanta Nes <small>Adana</small></li>
+        <li><b>Didem Gümüşova</b> İlkadım Afitap Kadın Girişimi Üretim ve İşletme Kooperatifi <small>Samsun</small></li>
+      </ol>
+      <ul>
+        <li><b>Canan Bulmadı</b> İzmirim Kokoreç <small>İZMİR</small></li>
+        <li><b>Canset Ekin</b> S.S. Biga Kadın Çevre Kültür ve İşletme Kooperatifi <small>ÇANAKKALE</small></li>
+        <li><b>Çağla Oflazoğlu</b> Miko Coffee <small>HATAY</small></li>
+        <li><b>Derya Fesligil</b> Börek Deryası <small>GAZİANTEP</small></li>
+        <li><b>Ebru Zeytinci</b> Maria Pizza <small>HATAY</small></li>
+        <li><b>Ecenur Öztürk</b> Sante Bowl <small>AYDIN</small></li>
+        <li><b>Evren Öztürk</b> Evreka Tea House <small>KAYSERİ</small></li>
+        <li><b>Eylül Azra Soysal</b> Soysal Yemekçilik Sanayii Ticaret ve Limited Şirketi <small>MERSİN</small></li>
+        <li><b>Fadim İmrek</b> S.S. Antakya Anne Eli Eğitim Kültür Sanat Kadın Girişimi Üretim ve İşletme Kooperatifi <small>HATAY</small></li>
+        <li><b>Funda Doğan</b> Funda Butik Pasta <small>HATAY</small></li>
+        <li><b>Gamze Nur Samancı</b> Misafir Lezzet Evi by Gasa <small>KONYA</small></li>
+        <li><b>Gizem Özdemir</b> Ortaya Meze <small>SAMSUN</small></li>
+        <li><b>Hürmet Satoğlu Tembik</b> S.S. Kardelen Güçlü Kadınlar Kadın Girişimi Üretim ve İşletme Kooperatifi <small>KAYSERİ</small></li>
+        <li><b>İlknur Soysüllü</b> S.S. Urla Kadın Girişimi Üretim ve İşletme Kooperatifi <small>İZMİR</small></li>
+        <li><b>Mediha Çamurcu</b> Şefika <small>HATAY</small></li>
+        <li><b>Merve Cömert Sağlam</b> Peri Çikolata <small>SAMSUN</small></li>
+        <li><b>Nefise Dilara Gelmek</b> Kasee <small>ANTALYA</small></li>
+        <li><b>Nejla Aşatır</b> Nejla Hanımın Mutfağı <small>KAYSERİ</small></li>
+        <li><b>Nesrin Deli</b> S.S. Defne Kadın Girişimi Üretim ve İşletme Kooperatifi <small>HATAY</small></li>
+        <li><b>Oya Nur Kaya Bolat</b> S.S. Engiz Kadın Girişimi Üretim ve İşletme Kooperatifi <small>SAMSUN</small></li>
+        <li><b>Ömür Menekşe</b> S.S. Toprak Ana Kadın Girişimi Üretim ve İşletme Kooperatifi <small>MALATYA</small></li>
+        <li><b>Sevcan Eraslan</b> Narin Restoran <small>HATAY</small></li>
+      </ul>
     </div>
   </section>
 
